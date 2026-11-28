@@ -66,10 +66,19 @@ public_users.get('/title/:title', function (req, res) {
     return res.status(200).json(result);
   });
 
-//  Get book review
-public_users.get('/review/:isbn',function (req, res) {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
-});
-
+  // Get book review
+public_users.get('/review/:isbn', function (req, res) {
+    // Get the ISBN from the URL parameter.
+    const isbn = req.params.isbn;
+  
+    // Check whether the requested book exists.
+    if (!books[isbn]) {
+      return res.status(404).json({
+        message: "Book not found"
+      });
+    }
+  
+    // Return the reviews for the requested book.
+    return res.status(200).json(books[isbn].reviews);
+  });
 module.exports.general = public_users;
