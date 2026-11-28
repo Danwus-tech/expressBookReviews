@@ -1,0 +1,2 @@
+curl -X POST http://localhost:5000/customer/login -H "Content-Type: application/json" -d '{"username":"daniel","password":"password123"}'
+{"message":"Login successful","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImRhbmllbCIsImlhdCI6MTc5NTkwMjUxNiwiZXhwIjoxNzk1OTA2MTE2fQ.Skl-5uiFcRvEJ5cqNxMLoAWP5JfMDmSnW-Q-zzdP_VQ"}

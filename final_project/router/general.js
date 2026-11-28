@@ -5,10 +5,36 @@ let users = require("./auth_users.js").users;
 const public_users = express.Router();
 
 
-public_users.post("/register", (req,res) => {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
-});
+// Register a new user.
+public_users.post("/register", (req, res) => {
+    // Get the username and password from the request body.
+    const { username, password } = req.body;
+  
+    // Check that both fields were provided.
+    if (!username || !password) {
+      return res.status(400).json({
+        message: "Username and password are required"
+      });
+    }
+  
+    // Check whether the username is already registered.
+    if (isValid(username)) {
+      return res.status(409).json({
+        message: "Username already exists"
+      });
+    }
+  
+    // Add the new user to the registered users array.
+    users.push({
+      username: username,
+      password: password
+    });
+  
+    // Return a successful registration response.
+    return res.status(201).json({
+      message: "User registered successfully"
+    });
+  });
 
 // Get the book list available in the shop
 public_users.get('/', function (req, res) {
