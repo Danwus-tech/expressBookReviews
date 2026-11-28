@@ -24,18 +24,47 @@ public_users.get('/isbn/:isbn', function (req, res) {
     // Return the book matching the requested ISBN.
     return res.status(200).json(books[isbn]);
   });
-  
 // Get book details based on author
-public_users.get('/author/:author',function (req, res) {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
-});
+public_users.get('/author/:author', function (req, res) {
+    // Get the author from the URL parameter.
+    const author = req.params.author;
+  
+    // Create an object to store books written by the requested author.
+    const result = {};
+  
+    // Search through all books in the database.
+    for (const isbn in books) {
+      // Check whether the book's author matches the requested author.
+      if (books[isbn].author === author) {
+        // Add the matching book to the result.
+        result[isbn] = books[isbn];
+      }
+    }
+  
+    // Return all books written by the requested author.
+    return res.status(200).json(result);
+  });
 
 // Get all books based on title
-public_users.get('/title/:title',function (req, res) {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
-});
+public_users.get('/title/:title', function (req, res) {
+    // Get the title from the URL parameter.
+    const title = req.params.title;
+  
+    // Create an object to store books matching the requested title.
+    const result = {};
+  
+    // Search through all books in the database.
+    for (const isbn in books) {
+      // Check whether the book title matches the requested title.
+      if (books[isbn].title === title) {
+        // Add the matching book to the result.
+        result[isbn] = books[isbn];
+      }
+    }
+  
+    // Return all books matching the requested title.
+    return res.status(200).json(result);
+  });
 
 //  Get book review
 public_users.get('/review/:isbn',function (req, res) {
