@@ -1,0 +1,2 @@
+curl --max-time 10 -X DELETE http://localhost:5000/customer/auth/review/1 -H "Authorization: Bearer [TOKEN]"
+{"message":"Review deleted successfully"}

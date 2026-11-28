@@ -1,0 +1,5 @@
+curl --max-time 10 -X PUT http://localhost:5000/customer/auth/review/1 -H "Content-Type: application/json" -H "Authorization: Bearer [TOKEN]" -d '{"review":"This is an excellent book."}'
+{"message":"Review added successfully"}
+
+curl http://localhost:5000/review/1
+{"daniel":"This is an excellent book."}
