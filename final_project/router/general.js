@@ -15,12 +15,15 @@ public_users.get('/', function (req, res) {
     // Return all books in the books database.
     return res.status(200).json(books);
   });
-  
+
 // Get book details based on ISBN
-public_users.get('/isbn/:isbn',function (req, res) {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
- });
+public_users.get('/isbn/:isbn', function (req, res) {
+    // Get the ISBN from the URL parameter.
+    const isbn = req.params.isbn;
+  
+    // Return the book matching the requested ISBN.
+    return res.status(200).json(books[isbn]);
+  });
   
 // Get book details based on author
 public_users.get('/author/:author',function (req, res) {
